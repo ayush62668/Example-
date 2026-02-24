@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphic Design Kya Hota Hai — Beginner Guide 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #f0e9d6;
+    --red: #e63946;
+    --yellow: #ffd60a;
+    --blue: #4cc9f0;
+    --green: #06d6a0;
+    --purple: #c77dff;
+    --orange: #ff6b35;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, opacity 0.2s;
+    opacity: 0.5;
+  }
+
+  /* ======== HERO ======== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--yellow);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 9vw, 130px);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-title .line-red { color: var(--red); display: block; }
+  .hero-title .line-blue { color: var(--blue); display: block; }
+  .hero-title .line-white { color: var(--white); display: block; }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-tags {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .tag {
+    padding: 7px 18px;
+    border: 1px solid rgba(245,240,232,0.2);
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    color: rgba(245,240,232,0.6);
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .tag:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  /* Hero Right — animated poster */
+  .hero-right {
+    position: relative;
+    background: #111;
+    overflow: hidden;
+  }
+
+  .poster-bg {
+    position: absolute; inset: 0;
+    background: conic-gradient(from 180deg at 50% 50%,
+      #e63946 0%, #ffd60a 20%, #4cc9f0 40%, #06d6a0 60%, #c77dff 80%, #e63946 100%);
+    opacity: 0.12;
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .poster-content {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 20px;
+  }
+
+  .big-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 320px;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(245,240,232,0.08);
+    position: absolute;
+    user-select: none;
+    animation: floatLetter 6s ease-in-out infinite;
+  }
+
+  @keyframes floatLetter {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-20px) rotate(3deg); }
+  }
+
+  .floating-shapes { position: absolute; inset: 0; pointer-events: none; }
+
+  .shape {
+    position: absolute;
+    opacity: 0.7;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .shape-circle { border-radius: 50%; }
+  .shape-square { border-radius: 4px; }
+
+  .s1 { width: 80px; height: 80px; background: var(--red); border-radius: 50%; top: 15%; left: 10%; animation-delay: 0s; }
+  .s2 { width: 50px; height: 50px; background: var(--yellow); top: 65%; left: 15%; animation-delay: 1s; }
+  .s3 { width: 100px; height: 100px; background: transparent; border: 3px solid var(--blue); border-radius: 50%; top: 25%; right: 12%; animation-delay: 0.5s; }
+  .s4 { width: 40px; height: 40px; background: var(--green); top: 75%; right: 20%; animation-delay: 1.5s; transform: rotate(45deg); }
+  .s5 { width: 60px; height: 60px; background: var(--purple); border-radius: 50%; top: 45%; right: 8%; animation-delay: 2s; }
+  .s6 { width: 30px; height: 30px; background: var(--orange); top: 55%; left: 25%; animation-delay: 0.8s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .color-grid {
+    position: absolute; bottom: 30px; left: 30px;
+    display: grid; grid-template-columns: repeat(5, 30px);
+    gap: 5px;
+  }
+
+  .color-swatch {
+    width: 30px; height: 30px; border-radius: 4px;
+    opacity: 0.85;
+    transition: transform 0.2s;
+  }
+  .color-swatch:hover { transform: scale(1.3); }
+
+  /* ======== SECTIONS ======== */
+  .section {
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--yellow);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 1;
+    margin-bottom: 40px;
+  }
+
+  /* ======== WHAT IS SECTION ======== */
+  .what-is {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+  .body-text {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .body-text strong { color: var(--white); font-weight: 500; }
+
+  .highlight-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--red);
+    padding: 28px 30px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 30px;
+  }
+
+  .highlight-box p { font-size: 20px; font-weight: 500; line-height: 1.5; color: var(--white); }
+
+  /* ======== TYPES SECTION ======== */
+  .types-section { background: #0d0d0d; }
+
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 50px;
+  }
+
+  .type-card {
+    padding: 40px 36px;
+    background: #111;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: none;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .type-card:hover { background: #161616; transform: translateY(-4px); }
+  .type-card:hover .type-accent { opacity: 1; transform: scaleX(1); }
+
+  .type-accent {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    opacity: 0; transform: scaleX(0);
+    transition: all 0.4s;
+    transform-origin: left;
+  }
+
+  .type-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .type-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+
+  .type-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+  }
+
+  .type-badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ======== CARP SECTION ======== */
+  .carp-section { background: var(--yellow); }
+  .carp-section .section-title { color: var(--black); }
+  .carp-section .section-num { color: rgba(0,0,0,0.5); }
+
+  .carp-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 50px;
+  }
+
+  .carp-card {
+    background: var(--black);
+    padding: 50px 30px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+    cursor: none;
+  }
+  .carp-card:hover { transform: translateY(-6px); }
+
+  .carp-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    line-height: 1;
+    opacity: 0.07;
+    position: absolute; top: 10px; right: 10px;
+    color: var(--yellow);
+  }
+
+  .carp-word {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--yellow);
+    margin-bottom: 14px;
+  }
+
+  .carp-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.7;
+  }
+
+  /* ======== COLOR THEORY ======== */
+  .color-section { background: var(--black); }
+
+  .color-wheel-row {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 50px;
+  }
+
+  .color-meaning {
+    border-radius: 20px;
+    padding: 34px 24px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: none;
+  }
+  .color-meaning:hover { transform: translateY(-8px) scale(1.02); }
+
+  .cm-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: #0a0a0a;
+    margin-bottom: 8px;
+  }
+
+  .cm-keywords {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(0,0,0,0.55);
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+  }
+
+  .cm-brands {
+    margin-top: 16px;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    color: rgba(0,0,0,0.4);
+  }
+
+  .rule-box {
+    margin-top: 60px;
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 50px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+
+  .rule-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .pie-demo {
+    display: flex; gap: 8px; align-items: center;
+  }
+
+  .pie-seg {
+    border-radius: 8px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0a0a0a;
+    transition: flex 0.5s ease;
+  }
+
+  /* ======== TOOLS SECTION ======== */
+  .tools-section { background: #0d0d0d; }
+
+  .tools-list {
+    margin-top: 50px; display: flex; flex-direction: column; gap: 3px;
+  }
+
+  .tool-row {
+    display: grid; grid-template-columns: 80px 1fr 180px 140px;
+    align-items: center; padding: 28px 36px;
+    background: #111; border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 0; gap: 30px;
+    transition: all 0.3s; cursor: none;
+  }
+  .tool-row:first-child { border-radius: 16px 16px 0 0; }
+  .tool-row:last-child { border-radius: 0 0 16px 16px; }
+  .tool-row:hover { background: #161616; padding-left: 46px; }
+
+  .tool-logo {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .tool-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--white);
+  }
+
+  .tool-tagline {
+    font-size: 13px;
+    color: rgba(245,240,232,0.45);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  .tool-level {
+    display: flex; gap: 4px;
+  }
+
+  .level-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+  .level-dot.active { background: var(--yellow); }
+
+  .tool-price {
+    text-align: right;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* ======== ROADMAP ======== */
+  .roadmap-section { background: var(--black); }
+
+  .roadmap-timeline {
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .timeline-line {
+    position: absolute; left: 30px; top: 0; bottom: 0;
+    width: 2px; background: rgba(255,255,255,0.08);
+  }
+
+  .timeline-progress {
+    position: absolute; left: 0; top: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--yellow), var(--orange), var(--red));
+    animation: progressGrow 2s ease forwards 0.5s;
+    height: 0%;
+  }
+  @keyframes progressGrow { to { height: 100%; } }
+
+  .timeline-item {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 30px; margin-bottom: 60px; align-items: start;
+    opacity: 0; transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-node {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--black);
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+    box-shadow: 0 0 0 4px var(--black), 0 0 0 6px rgba(255,214,10,0.3);
+  }
+
+  .timeline-content { padding-top: 10px; }
+
+  .timeline-month {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--yellow);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .timeline-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .timeline-text {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.75;
+  }
+
+  /* ======== TRENDS ======== */
+  .trends-section { background: #0d0d0d; }
+
+  .trends-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 50px; }
+
+  .trend-card {
+    padding: 50px 44px;
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .trend-card:hover { background: #161616; }
+
+  .trend-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    color: rgba(255,255,255,0.04);
+    position: absolute; top: -10px; right: 20px;
+    line-height: 1;
+  }
+
+  .trend-tag {
+    display: inline-flex;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .trend-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .trend-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.75;
+  }
+
+  /* ======== MISTAKES ======== */
+  .mistakes-section { background: var(--red); }
+  .mistakes-section .section-title { color: var(--white); }
+  .mistakes-section .section-num { color: rgba(255,255,255,0.5); }
+
+  .mistakes-list { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 50px; }
+
+  .mistake-item {
+    background: rgba(0,0,0,0.3);
+    padding: 36px 32px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: background 0.3s;
+    cursor: none;
+    border: 1px solid rgba(0,0,0,0.2);
+  }
+  .mistake-item:hover { background: rgba(0,0,0,0.45); }
+
+  .mistake-x {
+    width: 42px; height: 42px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0; font-weight: 700;
+    color: white;
+  }
+
+  .mistake-text { font-size: 16px; font-weight: 400; line-height: 1.65; color: rgba(255,255,255,0.85); }
+  .mistake-text strong { color: white; display: block; margin-bottom: 4px; font-size: 18px; }
+
+  /* ======== FOOTER ======== */
+  .footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 80px 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: end;
+  }
+
+  .footer-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 100px);
+    line-height: 0.9;
+    color: var(--white);
+  }
+
+  .footer-big span { color: var(--yellow); }
+
+  .footer-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.7;
+    margin-top: 24px;
+  }
+
+  .footer-right { text-align: right; }
+
+  .footer-cta {
+    display: inline-flex;
+    align-items: center; gap: 12px;
+    padding: 18px 40px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    display: block;
+    text-align: center;
+  }
+  .footer-cta:hover { background: var(--orange); transform: scale(1.04); }
+
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(245,240,232,0.2);
+    letter-spacing: 0.2em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 2px; }
+
+  /* SELECTION */
+  ::selection { background: var(--yellow); color: var(--black); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 50vh; }
+    .two-col, .types-grid, .carp-grid, .color-wheel-row, .trends-grid, .mistakes-list { grid-template-columns: 1fr; }
+    .tool-row { grid-template-columns: 60px 1fr; }
+    .tool-price, .tool-level { display: none; }
+    .section { padding: 70px 24px; }
+    .footer { grid-template-columns: 1fr; }
+    .footer-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">▶ Beginner Guide 2026 · Script Series</div>
+    <h1 class="hero-title">
+      <span class="line-red">GRAPHIC</span>
+      <span class="line-blue">DESIGN</span>
+      <span class="line-white">KYA HAI?</span>
+    </h1>
+    <p class="hero-sub">Visuals ke zariye message deliver karna — yeh hai graphic design. Aaj jaano kaise yeh skill aapki life badal sakti hai.</p>
+    <div class="hero-tags">
+      <span class="tag">Beginners</span>
+      <span class="tag">Hindi</span>
+      <span class="tag">Free to Learn</span>
+      <span class="tag">2026 Updated</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="poster-bg"></div>
+    <div class="big-letter">G</div>
+    <div class="floating-shapes">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+      <div class="shape s4"></div>
+      <div class="shape s5"></div>
+      <div class="shape s6"></div>
+    </div>
+    <div class="color-grid">
+      <div class="color-swatch" style="background:#e63946"></div>
+      <div class="color-swatch" style="background:#ffd60a"></div>
+      <div class="color-swatch" style="background:#4cc9f0"></div>
+      <div class="color-swatch" style="background:#06d6a0"></div>
+      <div class="color-swatch" style="background:#c77dff"></div>
+      <div class="color-swatch" style="background:#ff6b35"></div>
+      <div class="color-swatch" style="background:#ffffff"></div>
+      <div class="color-swatch" style="background:#2d2d2d"></div>
+      <div class="color-swatch" style="background:#0a0a0a"></div>
+      <div class="color-swatch" style="background:#f0e9d6"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="section what-is" data-observe>
+  <div class="section-num">01 — Definition</div>
+  <h2 class="section-title">GRAPHIC DESIGN<br>KYA HOTA HAI?</h2>
+  <div class="two-col">
+    <div>
+      <p class="body-text">Graphic Design ek aisi skill hai jisme aap <strong>visuals ke zariye koi message deliver karte ho.</strong><br><br>Text, colors, images, shapes — yeh sab milake ek aisi cheez banate hain jo dekhne wale ke dimaag mein seedha jaaye.<br><br>Think karo jab aap Nike ka swoosh dekhte ho, ya Apple ka logo — ek second mein samajh jaate ho ki yeh kya hai. Yahi graphic design ka kaam hai.</p>
+      <div class="highlight-box">
+        <p>"Simple lagta hai — lekin is simplicity ke peeche bahut thought hota hai."</p>
+      </div>
+    </div>
+    <div>
+      <p class="body-text">Har jagah design hai — <strong>social media, YouTube thumbnails, brand logos, packaging, websites, ads, presentations.</strong><br><br>2026 mein yeh skill itni valuable kyun hai? Kyunki har cheez visual ho gayi hai.<br><br>Aur agar aapka khud ka business hai, toh design seekhna aapko hazaron rupaye bachata hai jo aap kisi designer ko dete.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section class="section types-section" data-observe>
+  <div class="section-num">02 — Specializations</div>
+  <h2 class="section-title">GRAPHIC DESIGN<br>KI TYPES</h2>
+  <div class="types-grid">
+    <div class="type-card">
+      <div class="type-accent" style="background: var(--red)"></div>
+      <div class="type-icon" style="background: rgba(230,57,70,0.15)">🎨</div>
+      <div class="type-name" style="color: var(--red)">Logo & Brand Identity</div>
+      <div class="type-desc">Companies ke liye logo, color palette, aur visual identity banate hain. Sabse popular aur demanded field.</div>
+      <span class="type-badge">⭐ Most Popular</span>
+    </div>
+    <div class="type-card">
+      <div class="type-accent" style="background: var(--blue)"></div>
+      <div class="type-icon" style="background: rgba(76,201,240,0.15)">📱</div>
+      <div class="type-name" style="color: var(--blue)">UI / UX Design</div>
+      <div class="type-desc">Apps aur websites ke screens design karna. Buttons, layouts, user experience — yeh sab is mein aata hai.</div>
+      <span class="type-badge">💰 High Paying</span>
+    </div>
+    <div class="type-card">
+      <div class="type-accent" style="background: var(--purple)"></div>
+      <div class="type-icon" style="background: rgba(199,125,255,0.15)">📲</div>
+      <div class="type-name" style="color: var(--purple)">Social Media Design</div>
+      <div class="type-desc">Instagram posts, YouTube thumbnails, reels covers — digital marketing ka core hissa. Bohot demand hai.</div>
+      <span class="type-badge">🔥 Trending</span>
+    </div>
+    <div class="type-card">
+      <div class="type-accent" style="background: var(--green)"></div>
+      <div class="type-icon" style="background: rgba(6,214,160,0.15)">🖨️</div>
+      <div class="type-name" style="color: var(--green)">Print Design</div>
+      <div class="type-desc">Pamphlets, business cards, posters, banners — physical material ke liye design. Traditional lekin stable field.</div>
+      <span class="type-badge">📦 Evergreen</span>
+    </div>
+    <div class="type-card">
+      <div class="type-accent" style="background: var(--orange)"></div>
+      <div class="type-icon" style="background: rgba(255,107,53,0.15)">🎬</div>
+      <div class="type-name" style="color: var(--orange)">Motion Graphics</div>
+      <div class="type-desc">Animated visuals jo video content mein use hote hain — intro animations ya explainer videos. Future ka field.</div>
+      <span class="type-badge">🚀 Growing Fast</span>
+    </div>
+    <div class="type-card" style="background: #0f0f0f; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center;">
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:18px; color:rgba(255,255,255,0.2); letter-spacing:0.1em; margin-bottom:8px;">PRO TIP</div>
+      <p style="font-size:14px; color:rgba(255,255,255,0.35); line-height:1.7;">Pehle ek type pe focus karo. Beginners ke liye <strong style="color:var(--yellow)">Logo Design</strong> ya <strong style="color:var(--yellow)">Social Media</strong> se shuru karo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARP PRINCIPLES -->
+<section class="section carp-section" data-observe>
+  <div class="section-num" style="color: rgba(0,0,0,0.4)">03 — Fundamentals</div>
+  <h2 class="section-title" style="color: var(--black)">DESIGN KE<br>4 GOLDEN RULES</h2>
+  <p style="font-size:17px; color:rgba(0,0,0,0.55); max-width:600px; font-weight:300;">Yeh chaar principles yaad rakho aur aapke designs professional level pe jump kar lenge. Ek word mein: <strong style="color:var(--black)">CARP.</strong></p>
+  <div class="carp-grid">
+    <div class="carp-card">
+      <div class="carp-letter">C</div>
+      <div class="carp-word">Contrast</div>
+      <div class="carp-desc">Do cheezein clearly alag dikhni chahiye. Light background pe dark text. Agar sab ek jaisi value ka hai, design boring ho jaata hai.</div>
+    </div>
+    <div class="carp-card">
+      <div class="carp-letter">A</div>
+      <div class="carp-word">Alignment</div>
+      <div class="carp-desc">Har element ko kisi cheez ke saath aligned hona chahiye. Grid use karo. Random placement amateurish lagti hai.</div>
+    </div>
+    <div class="carp-card">
+      <div class="carp-letter">R</div>
+      <div class="carp-word">Repetition</div>
+      <div class="carp-desc">Colors, fonts, shapes ko repeat karo consistency ke liye. Isse design professional aur polished lagta hai.</div>
+    </div>
+    <div class="carp-card">
+      <div class="carp-letter">P</div>
+      <div class="carp-word">Proximity</div>
+      <div class="carp-desc">Related cheezein paas rakho, unrelated cheezein door. Viewer ka brain automatically groups samajhta hai.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR THEORY -->
+<section class="section color-section" data-observe>
+  <div class="section-num">04 — Color Theory</div>
+  <h2 class="section-title">COLOR EK<br>PSYCHOLOGICAL TOOL</h2>
+  <div class="color-wheel-row">
+    <div class="color-meaning" style="background: #e63946;">
+      <div class="cm-name">RED</div>
+      <div class="cm-keywords">Urgency · Energy<br>Passion · Power</div>
+      <div class="cm-brands">YouTube · Netflix · Coca-Cola</div>
+    </div>
+    <div class="color-meaning" style="background: #4361ee;">
+      <div class="cm-name" style="color:#fff">BLUE</div>
+      <div class="cm-keywords" style="color:rgba(255,255,255,0.6)">Trust · Professional<br>Calm · Reliable</div>
+      <div class="cm-brands" style="color:rgba(255,255,255,0.4)">Facebook · Samsung · Visa</div>
+    </div>
+    <div class="color-meaning" style="background: #ffd60a;">
+      <div class="cm-name">YELLOW</div>
+      <div class="cm-keywords">Optimism · Warmth<br>Creativity · Joy</div>
+      <div class="cm-brands">McDonald's · IKEA · Snapchat</div>
+    </div>
+    <div class="color-meaning" style="background: #06d6a0;">
+      <div class="cm-name">GREEN</div>
+      <div class="cm-keywords">Nature · Health<br>Growth · Fresh</div>
+      <div class="cm-brands">WhatsApp · Spotify · Whole Foods</div>
+    </div>
+    <div class="color-meaning" style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1);">
+      <div class="cm-name" style="color:#f5f0e8">BLACK</div>
+      <div class="cm-keywords" style="color:rgba(245,240,232,0.45)">Luxury · Power<br>Sophistication</div>
+      <div class="cm-brands" style="color:rgba(245,240,232,0.25)">Apple · Chanel · Nike</div>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <div>
+      <div class="rule-title">60 – 30 – 10<br>RULE</div>
+      <p class="body-text" style="font-size:15px">Colors combine karne ka proven formula. <strong>60%</strong> dominant, <strong>30%</strong> secondary, <strong>10%</strong> accent. Kabhi fail nahi hota.</p>
+      <p class="body-text" style="font-size:13px; margin-top:16px; color:rgba(245,240,232,0.4)">Tool: <span style="color:var(--yellow)">coolors.co</span> — ek click mein beautiful palettes</p>
+    </div>
+    <div>
+      <div style="margin-bottom:16px; font-family:'Space Mono',monospace; font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:0.2em">EXAMPLE PALETTE</div>
+      <div class="pie-demo">
+        <div class="pie-seg" style="flex:6; background:#1a1a2e; color:#fff; font-size:11px">60%</div>
+        <div class="pie-seg" style="flex:3; background:#e63946; color:#fff; font-size:11px">30%</div>
+        <div class="pie-seg" style="flex:1; background:#ffd60a; font-size:11px">10%</div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <div style="flex:1; text-align:center; font-size:10px; font-family:'Space Mono',monospace; color:rgba(255,255,255,0.3)">DOMINANT</div>
+        <div style="flex:0.5; text-align:center; font-size:10px; font-family:'Space Mono',monospace; color:rgba(255,255,255,0.3)">SECOND</div>
+        <div style="text-align:center; font-size:10px; font-family:'Space Mono',monospace; color:rgba(255,255,255,0.3)">ACCENT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="section tools-section" data-observe>
+  <div class="section-num">05 — Tools</div>
+  <h2 class="section-title">KAUNSA TOOL<br>USE KAREIN?</h2>
+  <div class="tools-list">
+    <div class="tool-row">
+      <div class="tool-logo" style="background:rgba(255,107,53,0.15)">🎯</div>
+      <div>
+        <div class="tool-name">Canva</div>
+        <div class="tool-tagline">Beginners ke liye best starting point — free, easy, templates available</div>
+      </div>
+      <div>
+        <div class="tool-level">
+          <div class="level-dot active"></div>
+          <div class="level-dot"></div>
+          <div class="level-dot"></div>
+          <div class="level-dot"></div>
+        </div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.25); margin-top:4px; font-family:'Space Mono',monospace">Beginner</div>
+      </div>
+      <div class="tool-price">
+        <div style="color:var(--green); font-size:13px">FREE</div>
+        <div style="color:rgba(255,255,255,0.25); font-size:10px; margin-top:2px">Pro available</div>
+      </div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-logo" style="background:rgba(76,201,240,0.15)">🔷</div>
+      <div>
+        <div class="tool-name">Figma</div>
+        <div class="tool-tagline">UI/UX ke liye #1 tool — browser mein chalta hai, collaborative</div>
+      </div>
+      <div>
+        <div class="tool-level">
+          <div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+          <div class="level-dot"></div>
+          <div class="level-dot"></div>
+        </div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.25); margin-top:4px; font-family:'Space Mono',monospace">Intermediate</div>
+      </div>
+      <div class="tool-price">
+        <div style="color:var(--green); font-size:13px">FREE</div>
+        <div style="color:rgba(255,255,255,0.25); font-size:10px; margin-top:2px">Starter plan</div>
+      </div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-logo" style="background:rgba(230,57,70,0.15)">🔴</div>
+      <div>
+        <div class="tool-name">Adobe Illustrator</div>
+        <div class="tool-tagline">Industry standard logo & vector design — professional world mein yahi use hota hai</div>
+      </div>
+      <div>
+        <div class="tool-level">
+          <div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+          <div class="level-dot"></div>
+        </div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.25); margin-top:4px; font-family:'Space Mono',monospace">Advanced</div>
+      </div>
+      <div class="tool-price">
+        <div style="color:var(--yellow); font-size:13px">PAID</div>
+        <div style="color:rgba(255,255,255,0.25); font-size:10px; margin-top:2px">~₹1,675/month</div>
+      </div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-logo" style="background:rgba(76,201,240,0.1)">🔵</div>
+      <div>
+        <div class="tool-name">Adobe Photoshop</div>
+        <div class="tool-tagline">Photo editing, raster graphics, social media visuals, posters</div>
+      </div>
+      <div>
+        <div class="tool-level">
+          <div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+          <div class="level-dot active"></div>
+          <div class="level-dot"></div>
+        </div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.25); margin-top:4px; font-family:'Space Mono',monospace">Advanced</div>
+      </div>
+      <div class="tool-price">
+        <div style="color:var(--yellow); font-size:13px">PAID</div>
+        <div style="color:rgba(255,255,255,0.25); font-size:10px; margin-top:2px">~₹1,675/month</div>
+      </div>
+    </div>
+    <div class="tool-row" style="background: rgba(6,214,160,0.05); border-color: rgba(6,214,160,0.15)">
+      <div class="tool-logo" style="background:rgba(6,214,160,0.15)">⭐</div>
+      <div>
+        <div class="tool-name" style="color:var(--green)">Recommended Path</div>
+        <div class="tool-tagline">Canva → Fundamentals seekho → Figma ya Illustrator pe move karo</div>
+      </div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section roadmap-section" data-observe>
+  <div class="section-num">06 — Learning Path</div>
+  <h2 class="section-title">5 MAHINE KA<br>ROADMAP</h2>
+  <div class="roadmap-timeline">
+    <div class="timeline-line"><div class="timeline-progress"></div></div>
+    <div class="timeline-item" data-observe>
+      <div class="timeline-node" style="background: var(--yellow)">1</div>
+      <div class="timeline-content">
+        <div class="timeline-month">Mahina 1</div>
+        <div class="timeline-heading">Fundamentals Seekho</div>
+        <div class="timeline-text">Design principles — CARP, color theory, typography. Canva pe roz ek design banao. Gallery dekho, inspiration lo. Copying se shuru karna bilkul theek hai.</div>
+      </div>
+    </div>
+    <div class="timeline-item" data-observe>
+      <div class="timeline-node" style="background: var(--orange)">2</div>
+      <div class="timeline-content">
+        <div class="timeline-month">Mahina 2–3</div>
+        <div class="timeline-heading">Tools Mein Kaam Shuru Karo</div>
+        <div class="timeline-text">Figma ya Illustrator mein kaam shuru karo. YouTube tutorials follow karo. Logo design practice karo — fictional brands ke liye bhi chalega.</div>
+      </div>
+    </div>
+    <div class="timeline-item" data-observe>
+      <div class="timeline-node" style="background: var(--red)">3</div>
+      <div class="timeline-content">
+        <div class="timeline-month">Mahina 4</div>
+        <div class="timeline-heading">Portfolio Banao</div>
+        <div class="timeline-text">5 se 10 projects — chaahe vo fictional brands ke liye ho. Behance ya Instagram pe upload karo. Ek project ke peeche ka thought process dikhao.</div>
+      </div>
+    </div>
+    <div class="timeline-item" data-observe>
+      <div class="timeline-node" style="background: var(--purple)">4</div>
+      <div class="timeline-content">
+        <div class="timeline-month">Mahina 5+</div>
+        <div class="timeline-heading">Pehla Client Lao</div>
+        <div class="timeline-text">Fiverr, Upwork, ya local businesses approach karo. Real projects se seekhna kisi course se zyada fast hota hai. Freelancers 30–80$/hr tak earn karte hain.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDS -->
+<section class="section trends-section" data-observe>
+  <div class="section-num">07 — 2026 Trends</div>
+  <h2 class="section-title">KYA TREND<br>CHAL RAHA HAI?</h2>
+  <div class="trends-grid">
+    <div class="trend-card">
+      <div class="trend-num">01</div>
+      <div class="trend-tag" style="background: rgba(255,214,10,0.15); color: var(--yellow)">🤖 AI & Design</div>
+      <div class="trend-title">AI-ASSISTED<br>DESIGN</div>
+      <div class="trend-desc">Midjourney, Adobe Firefly, aur Canva ke AI tools ab design process ka hissa ban gaye hain. Lekin tool AI hai, judgment aap ka hoga.</div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-num">02</div>
+      <div class="trend-tag" style="background: rgba(199,125,255,0.15); color: var(--purple)">🎨 Style</div>
+      <div class="trend-title">MAXIMALISM<br>IS BACK</div>
+      <div class="trend-desc">Minimalism ke baad ab bold colors, layered textures, aur expressive typography trend mein hai. More is more.</div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-num">03</div>
+      <div class="trend-tag" style="background: rgba(76,201,240,0.15); color: var(--blue)">📐 Depth</div>
+      <div class="trend-title">3D AND<br>DEPTH</div>
+      <div class="trend-desc">Flat design se aage, ab subtle 3D elements, shadows, aur depth wale designs zyada eye-catching lagte hain.</div>
+    </div>
+    <div class="trend-card">
+      <div class="trend-num">04</div>
+      <div class="trend-tag" style="background: rgba(6,214,160,0.15); color: var(--green)">♿ Access</div>
+      <div class="trend-title">INCLUSIVE<br>DESIGN</div>
+      <div class="trend-desc">Accessibility — color blind users ke liye contrast, readable fonts — yeh ab optional nahi, expected hai. Sab ke liye design karo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MISTAKES -->
+<section class="section mistakes-section" data-observe>
+  <div class="section-num">08 — Common Mistakes</div>
+  <h2 class="section-title">YEH GALTIYAN<br>MAT KARO</h2>
+  <div class="mistakes-list">
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-text"><strong>Bohot Zyada Fonts</strong>Ek design mein maximum 2 fonts use karo — ek heading ke liye, ek body ke liye.</div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-text"><strong>White Space Se Darna</strong>Blank space design ka dushman nahi, dost hai. Breathe karne do design ko.</div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-text"><strong>Trends Blindly Copy Karna</strong>Pehle fundamentals mazboot karo, phir trends experiment karo. Foundation zaroori hai.</div>
+    </div>
+    <div class="mistake-item">
+      <div class="mistake-x">✕</div>
+      <div class="mistake-text"><strong>Har Jagah Effects</strong>Drop shadows aur gradients tab powerful hote hain jab sparingly use ho. Less is more.</div>
+    </div>
+    <div class="mistake-item" style="grid-column: 1 / -1; background: rgba(0,0,0,0.5);">
+      <div class="mistake-x" style="background:rgba(255,255,255,0.2); font-size:22px">⚠</div>
+      <div class="mistake-text" style="font-size:18px"><strong>Sabse Badi Galti — Perfectionism</strong>Imperfect kaam publish karna, zero kaam publish karne se 100 guna better hai. Aaj karo. Kal improve karo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-big">DESIGN<br><span>SEEKHNA</span><br>SHURU KARO</div>
+    <p class="footer-sub">Graphic design ek skill hai, talent nahi. Aur skill seekhi jaati hai — practice se, consistency se, aur ek design ek din se.</p>
+  </div>
+  <div class="footer-right">
+    <a href="#" class="footer-cta">▶ Script Download Karein</a>
+    <div style="display:flex; gap:12px; justify-content:flex-end; margin-bottom:20px; flex-wrap:wrap;">
+      <div style="padding:12px 20px; background:#111; border:1px solid rgba(255,255,255,0.08); border-radius:12px; font-family:'Space Mono',monospace; font-size:11px; color:rgba(255,255,255,0.4)">coolors.co</div>
+      <div style="padding:12px 20px; background:#111; border:1px solid rgba(255,255,255,0.08); border-radius:12px; font-family:'Space Mono',monospace; font-size:11px; color:rgba(255,255,255,0.4)">Canva.com</div>
+      <div style="padding:12px 20px; background:#111; border:1px solid rgba(255,255,255,0.08); border-radius:12px; font-family:'Space Mono',monospace; font-size:11px; color:rgba(255,255,255,0.4)">Figma.com</div>
+      <div style="padding:12px 20px; background:#111; border:1px solid rgba(255,255,255,0.08); border-radius:12px; font-family:'Space Mono',monospace; font-size:11px; color:rgba(255,255,255,0.4)">Behance.net</div>
+    </div>
+    <div class="footer-copy">© 2026 · GRAPHIC DESIGN BEGINNER GUIDE · HINDI SCRIPT SERIES</div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animateRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animateRing); }
+  animateRing();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('[data-observe]').forEach(el => observer.observe(el));
+  document.querySelectorAll('.timeline-item').forEach((el, i) => {
+    el.style.transitionDelay = i * 0.15 + 's';
+    observer.observe(el);
+  });
+
+  // Type card hover accent
+  document.querySelectorAll('.type-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.querySelector('.type-accent').style.opacity = '1';
+      card.querySelector('.type-accent').style.transform = 'scaleX(1)';
+    });
+    card.addEventListener('mouseleave', () => {
+      card.querySelector('.type-accent').style.opacity = '0';
+      card.querySelector('.type-accent').style.transform = 'scaleX(0)';
+    });
+  });
+</script>
+</body>
+</html>
